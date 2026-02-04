@@ -1,5 +1,3 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
 ## Getting Started
 
 First, run the development server:
@@ -20,17 +18,87 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+# PartSelect Chat Assistant Case Study
 
-To learn more about Next.js, take a look at the following resources:
+A modern, context-aware AI chatbot built for the PartSelect case study. The assistant helps users find parts for appliances, check compatibility, and troubleshoot issues using natural language.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Overview
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project implements a Full-Stack AI Agent with the following core capabilities:
+- **Natural Language & Intent Recognition**: Understands "Search", "Troubleshoot", "Install", and "Compatibility" intents.
+- **Context Awareness**: Handles follow-up questions with pronouns (e.g., *"Is **it** compatible?"*) by tracking the conversation state implicitly.
+- **Robust Parsing**: Custom regex engine (No external LLM dependency) for reliable part/model extraction.
+- **Modern UI**: A minimalist, clean interface ("Just a chat box") with a floating input bar and rounded messaging UI.
 
-## Deploy on Vercel
+## 🛠️ Technology Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS (Brand colors: Dark Blue `#004B7A`, Orange `#F99D1C`)
+- **Icons**: Lucide React
+- **Mock Data**: Custom in-memory database (`lib/data/mock-db.ts`) simulating a real catalog.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ✨ Key Features
+
+### 1. Context-Aware Conversations (Hidden Context)
+The agent tracks the "active product" even when product cards are not displayed (e.g., during installation advice).
+- **User**: "How do I install PS11752778?" (Text response only)
+- **User**: "Is **it** compatible with my model?" 
+- **System**: Resolves "it" -> `PS11752778` and checks compatibility.
+
+### 2. Compatibility Checking
+Validates parts against model numbers with "Safety First" logic.
+- **Strict Matching**: Ensures parts are explicitly listed for a model.
+- **Cross-Category Checks**: Correctly identifies mismatches (e.g., Fridge Part vs. Dishwasher Model).
+
+### 3. Smart Troubleshooting
+Diagnoses appliance issues based on symptoms.
+- "Ice maker not working" -> Suggests Ice Maker Assembly.
+- "Oven not heating" -> Suggests Bake Element.
+
+### 4. Modern "Chat Box" UI
+- Completely standalone interface (No headers/footers).
+- Floating "Pill" input area.
+- Clean, avatar-free message bubbles (`rounded-2xl`).
+
+## 📂 Project Structure
+
+```
+frontend/
+├── app/
+│   ├── api/chat/route.ts       # 🧠 Core Agent Logic (Intents, Context, Tools)
+│   └── page.tsx                # Main Chat Page
+├── components/ui/chat/
+│   ├── ChatInterface.tsx       # Chat State & Context Management
+│   ├── MessageBubble.tsx       # Modern UI Component
+│   └── ProductCard.tsx         # Product Visualization
+└── lib/
+    ├── agent/tools.ts          # Helper Functions
+    └── data/mock-db.ts         # Mock Database (Products, Models, KB)
+```
+
+## ⚡️ Getting Started
+
+1. **Install Dependencies**:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+2. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
+
+3. **Open Browser**:
+   Navigate to [http://localhost:3000](http://localhost:3000).
+
+## ✅ Verification
+
+The system has been verified against the case study requirements:
+1.  **Installation Help**: Verified steps for `PS11752778`.
+2.  **Compatibility**: Verified Part <-> Model compatibility logic.
+3.  **Troubleshooting**: Verified symptom-to-part suggestion flow.
+4.  **UI Modernization**: Verified removal of global headers/footers.
+
+*See `walkthrough.md` for detailed verification logs and screenshots.*
